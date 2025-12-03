@@ -18,6 +18,6 @@ namespace Task03EFCore.Models
 
         public Crew? Crew { get; set; }
 
-        public ICollection<Assigned>? Assignments { get; set; }
+        public ICollection<Assigned> Assignments { get; set; } = new HashSet<Assigned>();
     }
 }

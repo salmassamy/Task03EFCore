@@ -15,5 +15,7 @@ namespace Task03EFCore.Models
         public string? Classification { get; set; }
 
         public ICollection<Assigned>? Assignments { get; set; }
+        public String? SourceCity { get; internal set; }
+        public String? DestinationCity { get; internal set; }
     }
 }

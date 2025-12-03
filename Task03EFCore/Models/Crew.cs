@@ -17,5 +17,6 @@ namespace Task03EFCore.Models
         public int AirCraftId { get; set; }
 
         public AirCraft? AirCraft { get; set; }
+        public string? Name { get;  set; }
     }
 }

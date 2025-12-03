@@ -22,6 +22,8 @@ namespace Task03EFCore.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.HasSequence("ProductSequence");
+
             modelBuilder.Entity("Task03EFCore.Models.AirCraft", b =>
                 {
                     b.Property<int>("Id")
@@ -126,6 +128,9 @@ namespace Task03EFCore.Migrations
                     b.Property<string>("MajPilot")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AirCraftId")
@@ -160,11 +165,32 @@ namespace Task03EFCore.Migrations
                     b.Property<string>("Position")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Salary")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AirlineId");
 
                     b.ToTable("Employees");
+                });
+
+            modelBuilder.Entity("Task03EFCore.Models.Payment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Payments_TPT", (string)null);
+
+                    b.UseTptMappingStrategy();
                 });
 
             modelBuilder.Entity("Task03EFCore.Models.Phone", b =>
@@ -178,6 +204,25 @@ namespace Task03EFCore.Migrations
                     b.HasKey("AirlineId", "PhoneNumber");
 
                     b.ToTable("Phones");
+                });
+
+            modelBuilder.Entity("Task03EFCore.Models.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValueSql("NEXT VALUE FOR [ProductSequence]");
+
+                    SqlServerPropertyBuilderExtensions.UseSequence(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable((string)null);
+
+                    b.UseTpcMappingStrategy();
                 });
 
             modelBuilder.Entity("Task03EFCore.Models.Qualification", b =>
@@ -207,10 +252,16 @@ namespace Task03EFCore.Migrations
                     b.Property<string>("Destination")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("DestinationCity")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Distance")
                         .HasColumnType("int");
 
                     b.Property<string>("Origin")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SourceCity")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -243,6 +294,65 @@ namespace Task03EFCore.Migrations
                     b.HasIndex("AirlineId");
 
                     b.ToTable("Transactions");
+                });
+
+            modelBuilder.Entity("Task03EFCore.Models.Vehicle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Model")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Speed")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Vehicles_TPH", (string)null);
+                });
+
+            modelBuilder.Entity("Task03EFCore.Models.CashPayment", b =>
+                {
+                    b.HasBaseType("Task03EFCore.Models.Payment");
+
+                    b.Property<string>("Currency")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("CashPayments_TPT", (string)null);
+                });
+
+            modelBuilder.Entity("Task03EFCore.Models.CreditCardPayment", b =>
+                {
+                    b.HasBaseType("Task03EFCore.Models.Payment");
+
+                    b.Property<string>("CardNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("CreditCardPayments_TPT", (string)null);
+                });
+
+            modelBuilder.Entity("Task03EFCore.Models.Book", b =>
+                {
+                    b.HasBaseType("Task03EFCore.Models.Product");
+
+                    b.Property<string>("Author")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("Books_TPC", (string)null);
+                });
+
+            modelBuilder.Entity("Task03EFCore.Models.Electronics", b =>
+                {
+                    b.HasBaseType("Task03EFCore.Models.Product");
+
+                    b.Property<string>("Brand")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("Electronics_TPC", (string)null);
                 });
 
             modelBuilder.Entity("Task03EFCore.Models.AirCraft", b =>
@@ -328,6 +438,24 @@ namespace Task03EFCore.Migrations
                         .IsRequired();
 
                     b.Navigation("Airline");
+                });
+
+            modelBuilder.Entity("Task03EFCore.Models.CashPayment", b =>
+                {
+                    b.HasOne("Task03EFCore.Models.Payment", null)
+                        .WithOne()
+                        .HasForeignKey("Task03EFCore.Models.CashPayment", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Task03EFCore.Models.CreditCardPayment", b =>
+                {
+                    b.HasOne("Task03EFCore.Models.Payment", null)
+                        .WithOne()
+                        .HasForeignKey("Task03EFCore.Models.CreditCardPayment", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Task03EFCore.Models.AirCraft", b =>

@@ -19,6 +19,7 @@ namespace Task03EFCore.Models
 
         public Airline? Airline { get; set; }
 
-        public ICollection<Qualification>? Qualifications { get; set; }
+        public ICollection<Qualification> Qualifications { get; set; } = new HashSet<Qualification>();
+        public int Salary { get;  set; }
     }
 }
